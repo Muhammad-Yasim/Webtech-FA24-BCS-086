@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript DOM Practice</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        li {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="heading">My Task Manager</h1>
+
+    <!-- FORM -->
+    <form id="task-form">
+
+        <input
+            type="text"
+            id="task-input"
+            placeholder="Enter a task"
+        >
+
+        <input type="checkbox" id="agree">
+        <label for="agree">I agree</label>
+
+        <button type="submit">Add Task</button>
+
+    </form>
+
+    <button id="focus-btn">Focus Input</button>
+    <button id="disable-btn">Disable Input</button>
+    <button id="reset-btn">Reset Everything</button>
+
+    <!-- TASK LIST -->
+    <h2>Tasks</h2>
+
+    <ul id="task-list">
+        <li>Study JavaScript</li>
+        <li>Practice CSS</li>
+    </ul>
+
+
+    <script>
+
+        // 1. SELECT ELEMENTS
+
+        const heading = document.querySelector("#heading");
+        const form = document.querySelector("#task-form");
+        const input = document.querySelector("#task-input");
+        const agree = document.querySelector("#agree");
+        const list = document.querySelector("#task-list");
+
+
+        // 2. CHANGE CONTENT
+
+        heading.textContent = "My JavaScript Task Manager";
+
+
+        // 3. FORM SUBMISSION + ADD ELEMENTS
+
+        form.addEventListener("submit", (event) => {
+
+            // Prevent page reload
+            event.preventDefault();
+
+            // Get input value
+            const taskName = input.value.trim();
+
+            // Get checkbox state
+            if (!agree.checked) {
+                alert("Please agree first!");
+                return;
+            }
+
+            if (taskName === "") {
+                alert("Enter a task!");
+                return;
+            }
+
+            // Create new LI element
+            const li = document.createElement("li");
+
+            // Set its text
+            li.textContent = taskName;
+
+            // Add LI to UL
+            list.appendChild(li);
+
+            // Clear input
+            input.value = "";
+
+            // Uncheck checkbox
+            agree.checked = false;
+
+        });
+
+
+        // 4. EVENT DELEGATION
+
+        list.addEventListener("click", (event) => {
+
+            console.log("Target:", event.target);
+            console.log("Current Target:", event.currentTarget);
+
+            // Find the nearest LI
+            const item = event.target.closest("li");
+
+            // Check that it belongs to our list
+            if (item && list.contains(item)) {
+
+                // Toggle done class
+                item.classList.toggle("done");
+
+            }
+
+        });
+
+
+        // 5. FOCUS INPUT
+
+        document.querySelector("#focus-btn")
+            .addEventListener("click", () => {
+
+                input.focus();
+
+            });
+
+
+        // 6. DISABLE / ENABLE INPUT
+
+        document.querySelector("#disable-btn")
+            .addEventListener("click", () => {
+
+                input.disabled = !input.disabled;
+
+            });
+
+
+        // 7. RESET EVERYTHING
+
+        document.querySelector("#reset-btn")
+            .addEventListener("click", () => {
+
+                form.reset();
+
+                // Remove all existing tasks
+                list.innerHTML = "";
+
+                // Focus input again
+                input.focus();
+
+            });
+
+
+    </script>
+
+</body>
+</html>
