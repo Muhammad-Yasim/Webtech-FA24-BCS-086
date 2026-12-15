@@ -2,6 +2,8 @@ const express=require("express");
 const app=express();
 const PORT=3000;
 
+app.use(express.static("public"));
+
 const products=[
     {id:1,name:"Laptop",price:85000,category:"Electronics"},
     {id:2,name:"Wireless Mouse",price:2500,category:"Electronics"},
