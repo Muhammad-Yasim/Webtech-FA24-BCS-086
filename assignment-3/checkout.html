@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <header class="co-header">
+        <div class="co-header-in">
+            <a href="index.html" class="co-logo">BREAKOUT</a>
+            <a href="cart.html" class="co-bag" aria-label="Back to cart">
+                <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+            </a>
+        </div>
+    </header>
+
+
+    <div class="co-layout">
+        <aside class="co-summary" id="co-summary">
+            <button type="button" class="summary-toggle" id="summary-toggle" aria-expanded="false" aria-controls="summary-body">
+                <span>Order summary <span class="toggle-arrow"></span></span>
+                <b id="toggle-total">Rs 0.00</b>
+            </button>
+
+
+            <div class="summary-body" id="summary-body">
+                <div class="sum-items" id="sum-items"></div>
+                <div class="sum-row">
+                    <span>Subtotal &middot; <span id="sum-count">0 items</span></span>
+                    <span id="sum-subtotal">Rs 0.00</span>
+                </div>
+
+
+                <div class="sum-row">
+                    <span>Shipping</span>
+                    <span id="sum-shipping">Rs 0.00</span>
+                </div>
+
+                <div class="sum-total">
+                    <span>Total</span>
+                    <span><small>PKR</small> <b id="sum-total">Rs 0.00</b></span>
+                </div>
+
+            </div>
+        </aside>
+
+        <main class="co-main">
+            <form id="checkout-form" class="co-form" novalidate>
+                <section class="co-section">
+                    <div class="co-title">
+                        <h2>Contact</h2>
+                        <a href="#">Sign in</a>
+                    </div>
+
+                    <div class="field">
+                        <input type="email" id="email" name="email" placeholder=" " autocomplete="email" data-validate>
+                        <label for="email">Email</label>
+                        <p class="error"></p>
+                    </div>
+
+
+                    <div class="co-check">
+                        <input type="checkbox" id="news" checked>
+                        <label for="news">Email me with news and offers</label>
+                    </div>
+
+                </section>
+
+                <section class="co-section">
+                    <h2>Delivery</h2>
+                    <div class="field">
+                        <select id="country" name="country">
+                            <option value="PK" selected>Pakistan</option>
+                        </select>
+                        <label for="country">Country/Region</label>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <input type="text" id="firstName" name="firstName" placeholder=" " autocomplete="given-name" data-validate>
+                            <label for="firstName">First name</label>
+                            <p class="error"></p>
+                        </div>
+
+                        <div class="field">
+                            <input type="text" id="lastName" name="lastName" placeholder=" " autocomplete="family-name" data-validate>
+                            <label for="lastName">Last name</label>
+                            <p class="error"></p>
+                        </div>
+
+                    </div>
+                    <div class="field">
+                        <input type="text" id="address" name="address" placeholder=" " autocomplete="street-address" data-validate>
+                        <label for="address">Address</label>
+                        <p class="error"></p>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <input type="text" id="city" name="city" placeholder=" " autocomplete="address-level2" data-validate>
+                            <label for="city">City</label>
+                            <p class="error"></p>
+                        </div>
+
+
+                        <div class="field">
+                            <input type="text" id="postal" name="postal" placeholder=" " inputmode="numeric" autocomplete="postal-code" data-validate>
+                            <label for="postal">Postal code (optional)</label>
+                            <p class="error"></p>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <input type="tel" id="phone" name="phone" placeholder=" " autocomplete="tel" data-validate>
+                        <label for="phone">Phone (e.g. 0300-1234567)</label>
+                        <p class="error"></p>
+                    </div>
+
+                </section>
+
+
+                <section class="co-section">
+                    <h2>Shipping method</h2>
+                    <div class="co-box co-selected">
+                        <span>STANDARD DELIVERY (3-5 WORKING DAYS)</span>
+                        <b id="ship-price">Rs 200.00</b>
+                    </div>
+                </section>
+
+
+                <section class="co-section">
+                    <h2>Payment</h2>
+                    <p class="co-sub">All transactions are secure and encrypted.</p>
+                    <div class="co-pay">
+                        <div class="co-pay-head">Cash on Delivery (COD)</div>
+                        <div class="co-pay-body">Cash on Delivery</div>
+                    </div>
+                </section>
+
+                <p class="co-alert" id="co-alert" role="alert" hidden></p>
+                <button type="submit" class="co-submit" id="co-submit">Complete order</button>
+                <a href="#" class="co-terms">Terms and policies</a>
+            </form>
+            <div class="co-success" id="co-success" hidden>
+                <h2>Thank you, <span id="success-name"></span>!</h2>
+                <p>Your order <b id="order-id"></b> has been placed. A confirmation will be sent to <b id="success-email"></b>.</p>
+                <p>You will pay <b id="success-total"></b> in cash when your order arrives.</p>
+                <a href="index.html" class="co-submit">Continue shopping</a>
+            </div>
+            
+        </main>
+    </div>
+    <script src="cart.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>

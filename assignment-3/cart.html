@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+    <header class="top-bar">
+        <nav class="navbar">
+            <div class="left-side">
+                <span class="menu-icon">&#9776;</span>
+                <a href="index.html" class="logo">BREAKOUT</a>
+            </div>
+
+            <div class="right-side">
+                <span class="user-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="3.5"/>
+                        <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                    </svg>
+                </span>
+
+                <span class="search-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="10.5" cy="10.5" r="6.5"/>
+                        <path d="m15.5 15.5 5 5"/>
+                    </svg>
+                </span>
+
+
+                <a href="cart.html" class="bag-icon" aria-label="Cart">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 8h14l1 13H4L5 8Z"/>
+                        <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </a>
+
+            </div>
+        </nav>
+    </header>
+    <main class="cart-page">
+        <div class="cart-head">
+            <h1>MY BAG (<span id="bag-count">0</span>)</h1>
+            <a href="index.html" class="continue">CONTINUE SHOPPING <span>&#10230;</span></a>
+        </div>
+
+
+        <div class="cart-empty" id="cart-empty" hidden>
+            <p>YOUR BAG IS EMPTY</p>
+            <a href="index.html" class="black-btn">CONTINUE SHOPPING</a>
+        </div>
+
+        <div class="cart-layout" id="cart-layout">
+            <section class="cart-items">
+                <div class="cart-row cart-labels">
+                    <span>ITEM</span>
+                    <span>SIZE</span>
+                    <span>COLOR</span>
+                    <span>QTY</span>
+                </div>
+
+
+                <div id="cart-list"></div>
+                <details class="cart-acc">
+                    <summary>
+                        <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>
+                        ORDER INSTRUCTION
+                    </summary>
+                    <textarea id="order-note" rows="3" placeholder="Add a note for your order"></textarea>
+                </details>
+
+            </section>
+            
+            <aside class="cart-summary">
+                <div class="total-row">
+                    <span>TOTAL</span>
+                    <strong id="cart-total">Rs. 0</strong>
+                </div>
+            
+                <div class="cart-baadmay">
+                    <span class="baadmay-logo">baadmay</span>
+                    <span>Pay in 3 installments of <b id="installment">Rs. 0</b></span>
+                </div>
+            
+                <p class="ship-note">Shipping calculated at checkout.</p>
+                <a href="checkout.html" class="black-btn">CHECKOUT</a>
+                <p class="terms">By placing your order, you accept Breakout's <a href="#">Terms &amp; Conditions</a> and <a href="#">Exchanges &amp; Returns Policy</a>.</p>
+            </aside>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer-top">
+            
+            <div class="footer-links">
+                <h3>WE ARE BREAKOUT</h3>
+                <a href="#">ABOUT US</a>
+                <a href="#">CONTACT US</a>
+                <a href="#">STORE LOCATION</a>
+                <a href="#">PRIVACY POLICY</a>
+            </div>
+            
+            <div class="footer-news">
+                <h3>STAY IN THE KNOW</h3>
+                <p>Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>
+                <form class="email-box">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="button">&#10095;</button>
+            
+                </form>
+            
+            
+                <p>By submitting your email you agree to receive recurring automated marketing messages from BREAKOUT. View <b><a href=#>Terms</a></b> & <b><a href=#>Policy</a></b>.</p>
+            
+            </div>
+            
+            
+            <div class="footer-links">
+                <h3>SUPPORT</h3>
+                <a href="#">TRACK YOUR ORDER</a>
+                <a href="#">TERMS & CONDITIONS</a>
+                <a href="#">EXCHANGE & RETURN</a>
+            </div>
+        
+        </div>
+        
+        <div class="footer-contact">
+            <p><b>CAN WE HELP YOU?</b></p>
+            <p><b>CALL US:</b> +92 311 1100439</p>
+            <p><b>TIMINGS:</b> MONDAY TO SATURDAY: 10:00 AM TO 03:00 PM</p>
+            <a href=#><p><b>SUPPORT@BREAKOUT.COM.PK</b></p></a>
+        </div>
+        
+        <div class="social-links">
+            <a href="#">◎</a>
+            <a href="#">f</a>
+            <a href="#">▶</a>
+            <a href="#">♪</a>
+        </div>
+        
+        
+        <div class="footer-bottom">
+            <span>PKR</span>
+            <div>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+    <script src="cart.js"></script>
+    <script src="cartPage.js"></script>
+</body>
+</html>
