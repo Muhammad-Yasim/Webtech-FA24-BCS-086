@@ -1,17 +1,20 @@
-//finds product in products.json and attach buttons
-
-
-
+//loads this page's product from our API (GET /api/products/:id) and attaches the buttons
 let product=null;
 
 const info=document.querySelector(".info");
 const floatSize=document.querySelector(".float-size");
 const selectedSize=()=>document.querySelector('input[name="size"]:checked').value;
 
+const showProduct=()=>{
+    document.querySelectorAll(".name,.float-name").forEach(el=>el.textContent=product.name);
+    document.querySelectorAll(".price,.float-price").forEach(el=>el.textContent=formatPrice(product.price));
+    floatSize.textContent=`${selectedSize()} / ${product.color}`;
+};
+
 const loadProduct=async()=>{
     try{
-        const products=await fetchProducts();
-        product=products.find(item=>item.id===info.dataset.id);
+        product=await api(`/api/products/${info.dataset.id}`);
+        showProduct();
     }catch(err){
         console.error("Could not load product:",err);
     }

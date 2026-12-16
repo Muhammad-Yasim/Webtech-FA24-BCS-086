@@ -1,0 +1,147 @@
+[hidden]{
+    display:none!important;
+}
+button,input{
+    font-family:inherit;
+}
+.account-page{
+    max-width:440px;
+    margin:0 auto;
+    padding:60px 20px 30px;
+}
+.account-wide{
+    max-width:760px;
+}
+.account-title{
+    margin-bottom:28px;
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-align:center;
+}
+.account-note{
+    margin-bottom:20px;
+    font-size:13px;
+    text-align:center;
+    color:#555;
+}
+.account-form label{
+    display:block;
+    margin-bottom:6px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+.account-form input{
+    display:block;
+    width:100%;
+    height:48px;
+    margin-bottom:18px;
+    padding:0 14px;
+    border:1px solid #d9d9d9;
+    font-size:14px;
+    color:#222;
+    outline:none;
+}
+.account-form input:focus{
+    border-color:#111;
+}
+.account-form input.invalid{
+    border-color:#dd1d1d;
+}
+.field-hint{
+    margin:-12px 0 18px;
+    font-size:12px;
+    color:#666;
+}
+.account-alert{
+    margin-bottom:18px;
+    padding:12px 14px;
+    border:1px solid #dd1d1d;
+    background:#fff4f4;
+    font-size:13px;
+    color:#dd1d1d;
+}
+.account-btn{
+    width:100%;
+    height:52px;
+    border:1px solid #111;
+    background:#111;
+    color:#fff;
+    font-size:13px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+.account-btn:hover{
+    background:#fff;
+    color:#111;
+}
+.account-btn:disabled{
+    opacity:0.6;
+    cursor:wait;
+}
+.account-switch{
+    margin-top:24px;
+    font-size:13px;
+    text-align:center;
+}
+.account-switch a{
+    margin-left:6px;
+    font-weight:700;
+    letter-spacing:1px;
+    color:#111;
+}
+.account-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding-bottom:24px;
+    border-bottom:1px solid #e5e5e5;
+    font-size:14px;
+}
+.account-head .account-btn{
+    width:auto;
+    height:44px;
+    padding:0 28px;
+}
+.account-sub{
+    margin:30px 0 14px;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+.order{
+    margin-bottom:12px;
+    padding:16px;
+    border:1px solid #e5e5e5;
+}
+.order-head{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:8px;
+    font-size:13px;
+}
+.order-item{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    font-size:12px;
+    color:#555;
+}
+@media (max-width:575px){
+    .account-page{
+        padding-top:36px;
+    }
+    .account-title{
+        font-size:22px;
+    }
+    .account-head{
+        flex-direction:column;
+        align-items:stretch;
+    }
+    .account-head .account-btn{
+        width:100%;
+    }
+}

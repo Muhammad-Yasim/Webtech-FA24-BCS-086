@@ -1,5 +1,5 @@
-// Shared cart logic, loaded on every page.
-// The cart lives in memory (the cart array) and is copied to localStorage so it survives moving between pages.
+//Shared cart
+//lives in array and is copied to localStorage
 
 
 const CART_KEY="breakoutCart";
@@ -25,7 +25,7 @@ const updateBadge=()=>{
 
 
 const saveCart=()=>{
-    localStorage.setItem(CART_KEY,JSON.stringify(cart));
+    localStorage.setItem(CART_KEY,JSON.stringify(cart));  //only store array
     updateBadge();
 };
 
@@ -66,7 +66,8 @@ const clearCart=()=>{
 
 const fetchProducts=async()=>{
     const res=await fetch("products.json");
-    if(!res.ok)throw new Error(`products.json returned ${res.status}`);
+    if(!res.ok)
+        throw new Error(`products.json returned ${res.status}`);
     return res.json();
 };
 

@@ -4,6 +4,14 @@ const alertBox=document.getElementById("co-alert");
 const submitBtn=document.getElementById("co-submit");
 const summary=document.getElementById("co-summary");
 
+//only logged-in users can place an order, so everyone else is sent to the login page first
+const auth=getAuth();
+if(auth){
+    document.getElementById("email").value=auth.user.email;
+}else{
+    location.replace("login.html?next=checkout");
+}
+
 const money=amount=>`Rs ${amount.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}`;
 const setText=(id,text)=>document.getElementById(id).textContent=text;
 
@@ -50,13 +58,14 @@ const renderSummary=()=>{
     setText("toggle-total",money(total));
 };
 
-const placeOrder=order=>new Promise(resolve=>setTimeout(()=>resolve(order),800));
+//sends the bag and delivery details to POST /api/orders, the server saves the order for the logged-in user
+const placeOrder=customer=>api("/api/orders","POST",{items:getCart().map(({id,size,qty})=>({id,size,qty})),customer});
 
 
-const showSuccess=({id,customer,total})=>{
+const showSuccess=({_id,customer,total})=>{
     form.hidden=true;
     setText("success-name",customer.firstName);
-    setText("order-id",id);
+    setText("order-id",orderNumber(_id));
     setText("success-email",customer.email);
     setText("success-total",money(total));
     document.getElementById("co-success").hidden=false;
@@ -81,12 +90,27 @@ form.addEventListener("submit",async e=>{
     submitBtn.disabled=true;
     submitBtn.textContent="Processing...";
     const customer=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]));
-    const order={id:`#BRK${Date.now().toString().slice(-6)}`,customer,items:getCart(),total:getTotal()+SHIPPING};
-    const placed=await placeOrder(order);
-    localStorage.setItem("breakoutLastOrder",JSON.stringify(placed));
-    console.log("Order placed:",placed);
-    clearCart();
-    showSuccess(placed);
+    try{
+        const order=await placeOrder(customer);
+        console.log("Order placed:",order);
+        clearCart();
+        showSuccess(order);
+    }catch(err){
+        if(err.status===401){
+            logout();
+            location.href="login.html?next=checkout";
+            return;
+        }
+        showAlert(err.status?err.message:"Could not reach the server. Please try again.");
+        submitBtn.disabled=false;
+        submitBtn.textContent="Complete order";
+    }
+});
+
+document.getElementById("logout-link").addEventListener("click",e=>{
+    e.preventDefault();
+    logout();
+    location.href="login.html?next=checkout";
 });
 
 form.addEventListener("input",e=>{

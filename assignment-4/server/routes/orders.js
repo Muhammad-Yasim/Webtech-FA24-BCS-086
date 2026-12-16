@@ -41,6 +41,7 @@ router.post("/",verifyToken,async(req,res)=>{
 //GET /api/orders  the logged-in user's own orders, newest first
 router.get("/",verifyToken,async(req,res)=>{
     const orders=await Order.find({user:req.userId}).sort({createdAt:-1});
+    res.set("Cache-Control","no-store");
     res.status(200).json({data:orders});
 });
 

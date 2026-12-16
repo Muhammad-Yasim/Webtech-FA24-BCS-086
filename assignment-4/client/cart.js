@@ -32,8 +32,9 @@ const saveCart=()=>{
 
 
 const addToCart=(product,size,qty=1)=>{
-    const key=`${product.id}-${size}`;
-    const {id,name,price,image,color}=product;
+    const id=product._id;
+    const key=`${id}-${size}`;
+    const {name,price,image,color}=product;
     const found=cart.find(item=>item.key===key);
     cart=found?cart.map(item=>item.key===key?{...item,qty:item.qty+qty}:item):[...cart,{key,id,name,price,image,color,size,qty}];
     saveCart();
@@ -63,14 +64,6 @@ const clearCart=()=>{
     cart=[];
     saveCart();
 };
-
-const fetchProducts=async()=>{
-    const res=await fetch("products.json");
-    if(!res.ok)throw new Error(`products.json returned ${res.status}`);
-    return res.json();
-};
-
-
 
 const flashAdded=btn=>{
     const text=btn.textContent;
