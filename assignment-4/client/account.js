@@ -1,4 +1,4 @@
-//account page: shows who is logged in and their orders from GET /api/orders (a login-only route)
+//shows who is logged in and their orders from GET /api/orders 
 const auth=getAuth();
 const ordersMsg=document.getElementById("orders-msg");
 const ordersList=document.getElementById("orders-list");

@@ -1,0 +1,48 @@
+<div class="admin-card" style="max-width: 800px; margin: 0 auto;">
+  <form action="/admin/products" method="POST" enctype="multipart/form-data">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+      <div style="margin-bottom: 1rem;">
+        <label for="name" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Product Name</label>
+        <input type="text" id="name" name="name" required style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e0; border-radius: 4px;">
+      </div>
+      <div style="margin-bottom: 1rem;">
+        <label for="price" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Price ($)</label>
+        <input type="number" id="price" name="price" step="0.01" min="0" required style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e0; border-radius: 4px;">
+      </div>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+      <label for="category" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Category</label>
+      <select id="category" name="category" required style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e0; border-radius: 4px;">
+        <option value="" disabled selected>Select a category</option>
+        <% categories.forEach(cat => { %>
+          <option value="<%= cat._id %>"><%= cat.name %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+      <label for="image" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Product Image</label>
+      <input type="file" id="image" name="image" accept="image/*" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e0; border-radius: 4px; background: #f8fafc;">
+      <small style="color: #64748b;">Or provide an external URL (optional if file is selected)</small>
+      <input type="text" name="image_url" placeholder="https://..." style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e0; border-radius: 4px; margin-top: 0.5rem;">
+    </div>
+
+    <div style="margin-bottom: 1.5rem;">
+      <label for="description" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Description</label>
+      <textarea id="description" name="description" rows="5" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e0; border-radius: 4px;"></textarea>
+    </div>
+
+    <div style="margin-bottom: 1.5rem;">
+      <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600; cursor: pointer;">
+        <input type="checkbox" name="featured">
+        Featured product (show on homepage)
+      </label>
+    </div>
+
+    <div style="display: flex; gap: 1rem;">
+      <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Create Product</button>
+      <a href="/admin/products" class="btn btn-secondary"><i class="fas fa-xmark"></i> Cancel</a>
+    </div>
+  </form>
+</div>
