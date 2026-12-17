@@ -21,8 +21,10 @@ const validateField=input=>{
     const rule=rules[input.name];
     const value=input.value.trim();
     let message="";
-    if(!value&&!rule.optional)message=rule.empty;
-    else if(value&&!rule.pattern.test(value))message=rule.invalid;
+    if(!value&&!rule.optional)
+        message=rule.empty;
+    else if(value&&!rule.pattern.test(value))
+        message=rule.invalid;
     input.classList.toggle("invalid",message!=="");
     input.setAttribute("aria-invalid",message!=="");
     input.parentElement.querySelector(".error").textContent=message;

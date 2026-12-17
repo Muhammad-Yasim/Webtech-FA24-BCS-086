@@ -23,14 +23,16 @@ document.querySelector(".sizes").addEventListener("change",()=>{
 
 document.querySelectorAll(".btn-black,.float-btn").forEach(btn=>{
     btn.addEventListener("click",()=>{
-        if(!product)return;
+        if(!product)
+            return;
         addToCart(product,selectedSize());
         flashAdded(btn);
     });
 });
 
 document.querySelector(".btn-white").addEventListener("click",()=>{
-    if(!product)return;
+    if(!product)
+        return;
     addToCart(product,selectedSize());
     location.href="checkout.html";
 });
