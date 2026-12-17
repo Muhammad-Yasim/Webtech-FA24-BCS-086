@@ -38,6 +38,10 @@ app.use((err,req,res,next)=>{
     if(err.name==="ValidationError"){
         return res.status(400).json({error:err.message});
     }
+    //two sign-ups with the same email at the same moment: the unique email index stops the second one
+    if(err.code===11000){
+        return res.status(409).json({error:"An account with this email already exists."});
+    }
     console.error(err);
     res.status(500).json({error:"Something went wrong on the server."});
 });
